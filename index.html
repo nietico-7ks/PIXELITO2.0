@@ -16,13 +16,12 @@
         <a href="aboutme.html">Sobre mí</a>
         <a href="historyp.html">Pixelito</a>
         <a href="contact.html">Contacto</a>
-        <!-- NUEVO BOTÓN DE COMPRAR EN EL NAV -->
         <a href="https://k-game.netlify.app/" target="_blank" class="btn-comprar-nav">🛒 Comprar</a>
+        <button id="btnDarkMode" class="btn-darkmode" onclick="Pixelito.toggleDarkMode()">🌙 Oscuro</button>
     </nav>
 
-    <!-- NUEVO CONTENEDOR PRINCIPAL -->
     <div class="game-container">
-        
+
         <!-- ESTADÍSTICAS - IZQUIERDA -->
         <div class="stats" role="region" aria-label="Estadísticas de Pixelito">
             <h3>📊 Estadísticas</h3>
@@ -79,8 +78,9 @@
             <button onclick="Pixelito.reiniciar()" aria-label="Reiniciar el juego">
                 🔄 Reiniciar
             </button>
-            
-            <!-- NUEVO BOTÓN DE COMPRAR -->
+            <button class="btn-historial" onclick="Pixelito.abrirModalHistorial()" aria-label="Ver historial">
+                📊 Mi historial
+            </button>
             <a href="https://k-game.netlify.app/" target="_blank" class="btn-comprar" aria-label="Comprar juegos">
                 🛒 Comprar Juegos
             </a>

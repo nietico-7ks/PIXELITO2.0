@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>¡Cuida a Pixelito!</title>
-    <link rel="stylesheet" href="style.css"> 
+    <title>¡Cuida a Pixelito! - Contacto</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
@@ -15,26 +15,15 @@
     <a href="aboutme.html">Sobre mí</a>
     <a href="historyp.html">Pixelito</a>
     <a href="contact.html">Contacto</a>
-  </nav>
+    <button id="btnDarkMode" class="btn-darkmode" onclick="toggleDark()">🌙 Oscuro</button>
+</nav>
 
+<!-- Formulario unificado -->
 <div class="formulario-container">
-    <h2>¡Cuéntanos sobre Pixelito!</h2>
-    <form id="pixelitoForm">
-        <label for="nombre">Tu nombre:</label>
-        <input type="text" id="nombre" name="nombre" placeholder="Ingresa tu nombre" required>
+    <h2>💬 ¡Escríbenos!</h2>
+    <p style="color: var(--color-text-light); margin: 0 0 16px 0; font-size: 0.95em;">¿Tienes dudas, sugerencias o simplemente quieres saludar a Pixelito? Escríbenos aquí.</p>
 
-        <label for="mensaje">Mensaje para Pixelito:</label>
-        <textarea id="mensaje" name="mensaje" placeholder="Escribe algo bonito..." required></textarea>
-
-        <button type="submit">Enviar</button>
-    </form>
-    <p id="formRespuesta"></p>
-</div>
-
-<div class="contacto-container">
-    <h2>📬 Contáctanos</h2>
-    <p>¿Tienes dudas o sugerencias sobre Pixelito? Escríbenos aquí:</p>
-    <form id="contactForm">
+    <form id="contactForm" onsubmit="enviarFormulario(event)">
         <label for="contactNombre">Tu nombre:</label>
         <input type="text" id="contactNombre" name="contactNombre" placeholder="Ingresa tu nombre" required>
 
@@ -42,30 +31,54 @@
         <input type="email" id="contactEmail" name="contactEmail" placeholder="correo@ejemplo.com" required>
 
         <label for="contactMensaje">Mensaje:</label>
-        <textarea id="contactMensaje" name="contactMensaje" placeholder="Escribe tu mensaje..." required></textarea>
+        <textarea id="contactMensaje" name="contactMensaje" placeholder="Escribe tu mensaje para Pixelito o para nosotros..." required rows="5"></textarea>
 
-        <button type="submit">Enviar</button>
+        <button type="submit">Enviar mensaje ✉️</button>
     </form>
-    <p id="contactRespuesta"></p>
+    <div id="formRespuesta"></div>
 </div>
 
+<!-- Info de contacto -->
 <div class="contacto-info">
-    <h2>📬 Contáctanos</h2>
-    <p>¡Sigue a Pixelito y escríbenos si quieres!</p>
-
+    <h2>📬 También puedes encontrarnos aquí</h2>
     <ul>
-        <li>📧 Correo: <a href="mail:anerixsoftwareco@gamil.com">anerixsoftwareco@gamil.com</a></li>
-        <li>📞 Teléfono: <a href="tel:+573027127972">+57 300 1234567</a></li>
-        <li>📸 Instagram: <a href="https://instagram.com/aneri_xsoftwareco" target="_blank">instagram.com/aneri_xsoftwareco</a></li>
+        <li>📧 Correo: <a href="mailto:anerixsoftwareco@gmail.com">anerixsoftwareco@gmail.com</a></li>
+        <li>📞 Teléfono: <a href="tel:+573027127972">+57 302 712 7972</a></li>
+        <li>📸 Instagram: <a href="https://instagram.com/aneri_xsoftwareco" target="_blank">@aneri_xsoftwareco</a></li>
     </ul>
 </div>
 
-
-  <footer>
+<footer>
     &copy; Anerix Software - Anerix Gaming <br>
     Derechos reservados 2025
-  </footer>
+</footer>
 
-  <script src="functions.js"></script>
+<script>
+    function enviarFormulario(e) {
+        e.preventDefault();
+        const nombre = document.getElementById('contactNombre').value.trim();
+        const respuesta = document.getElementById('formRespuesta');
+        respuesta.innerHTML = `<div class="exito-mensaje">✅ ¡Gracias ${nombre}! Tu mensaje fue enviado. Te responderemos pronto.</div>`;
+        e.target.reset();
+        setTimeout(() => { respuesta.innerHTML = ''; }, 5000);
+    }
+
+    function toggleDark() {
+        document.body.classList.toggle('dark-mode');
+        const isDark = document.body.classList.contains('dark-mode');
+        localStorage.setItem('pixelito_darkmode', isDark ? '1' : '0');
+        document.getElementById('btnDarkMode').textContent = isDark ? '☀️ Claro' : '🌙 Oscuro';
+    }
+
+    if (localStorage.getItem('pixelito_darkmode') === '1') {
+        document.body.classList.add('dark-mode');
+        const btn = document.getElementById('btnDarkMode');
+        if (btn) btn.textContent = '☀️ Claro';
+    }
+
+    window.addEventListener('scroll', () => {
+        document.querySelector('nav').classList.toggle('scrolled', window.scrollY > 10);
+    }, { passive: true });
+</script>
 </body>
 </html>

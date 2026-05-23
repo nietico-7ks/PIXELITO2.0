@@ -17,6 +17,7 @@
         <a href="aboutme.html">Sobre mí</a>
         <a href="historyp.html">Pixelito</a>
         <a href="contact.html">Contacto</a>
+        <button id="btnDarkMode" class="btn-darkmode" onclick="toggleDark()">🌙 Oscuro</button>
     </nav>
 
     <main class="historia-container">
@@ -29,8 +30,8 @@
                 Nació en una aldea pixelada donde todos los habitantes viven en armonía con la tecnología y la
                 naturaleza.
             </p>
-             <h2>El Planeta Pixelia</h2>
-            <img src="Imagenes/pixelia.png" alt="Planeta Pixelia" style="max-width:250px;display:block;margin:16px auto;">
+            <h2>El Planeta Pixelia</h2>
+            <img src="Imagenes/pixelia.png" alt="Planeta Pixelia" style="max-width:250px;display:block;margin:16px auto; border-radius: 12px;">
             <p>
                 Pixelia es un planeta único, donde los árboles tienen hojas cuadradas y los ríos fluyen en líneas
                 rectas.
@@ -50,9 +51,24 @@
         Derechos reservados 2025
     </footer>
 
-    <style>
+    <script>
+        function toggleDark() {
+            document.body.classList.toggle('dark-mode');
+            const isDark = document.body.classList.contains('dark-mode');
+            localStorage.setItem('pixelito_darkmode', isDark ? '1' : '0');
+            document.getElementById('btnDarkMode').textContent = isDark ? '☀️ Claro' : '🌙 Oscuro';
+        }
 
-    </style>
+        if (localStorage.getItem('pixelito_darkmode') === '1') {
+            document.body.classList.add('dark-mode');
+            const btn = document.getElementById('btnDarkMode');
+            if (btn) btn.textContent = '☀️ Claro';
+        }
+
+        window.addEventListener('scroll', () => {
+            document.querySelector('nav').classList.toggle('scrolled', window.scrollY > 10);
+        }, { passive: true });
+    </script>
 </body>
 
 </html>
